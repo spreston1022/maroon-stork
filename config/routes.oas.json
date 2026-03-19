@@ -10,6 +10,85 @@
       "email": "support@zuplo.com"
     }
   },
+  "tags": [
+    {
+      "name": "Todo",
+      "description": "Endpoints for managing todo items including creating, listing, updating, and deleting tasks."
+    }
+  ],
+  "components": {
+    "schemas": {
+      "Todo": {
+        "description": "A complete todo item as returned by the API, including its system-assigned ID.",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "The todo ID"
+          },
+          "title": {
+            "type": "string",
+            "description": "The todo title"
+          },
+          "completed": {
+            "type": "boolean",
+            "description": "Whether the todo is completed"
+          },
+          "userId": {
+            "type": "integer",
+            "description": "The user ID who owns the todo"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "completed",
+          "userId"
+        ]
+      },
+      "CreateTodo": {
+        "description": "The request body for creating a new todo. Only a title and userId are required.",
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "The todo title"
+          },
+          "completed": {
+            "type": "boolean",
+            "description": "Whether the todo is completed",
+            "default": false
+          },
+          "userId": {
+            "type": "integer",
+            "description": "The user ID who owns the todo"
+          }
+        },
+        "required": [
+          "title",
+          "userId"
+        ]
+      },
+      "UpdateTodo": {
+        "description": "The request body for updating a todo. All fields are optional so you can patch individual properties.",
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "The todo title"
+          },
+          "completed": {
+            "type": "boolean",
+            "description": "Whether the todo is completed"
+          },
+          "userId": {
+            "type": "integer",
+            "description": "The user ID who owns the todo"
+          }
+        }
+      }
+    }
+  },
   "paths": {
     "/todos": {
       "get": {
@@ -237,84 +316,53 @@
           "Todo"
         ]
       }
-    }
-  },
-  "tags": [
-    {
-      "name": "Todo",
-      "description": "Endpoints for managing todo items including creating, listing, updating, and deleting tasks."
-    }
-  ],
-  "components": {
-    "schemas": {
-      "Todo": {
-        "description": "A complete todo item as returned by the API, including its system-assigned ID.",
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "integer",
-            "description": "The todo ID"
+    },
+    "/path-1": {
+      "x-zuplo-path": {
+        "pathMode": "open-api"
+      },
+      "get": {
+        "summary": "New Route",
+        "description": "",
+        "x-zuplo-route": {
+          "corsPolicy": "none",
+          "handler": {
+            "export": "urlForwardHandler",
+            "module": "$import(@zuplo/runtime)",
+            "options": {
+              "baseUrl": "https://echo.zuplo.io"
+            }
           },
-          "title": {
-            "type": "string",
-            "description": "The todo title"
-          },
-          "completed": {
-            "type": "boolean",
-            "description": "Whether the todo is completed"
-          },
-          "userId": {
-            "type": "integer",
-            "description": "The user ID who owns the todo"
+          "policies": {
+            "inbound": [
+              "rate-limit-inbound"
+            ]
           }
         },
-        "required": [
-          "id",
-          "title",
-          "completed",
-          "userId"
-        ]
+        "operationId": "new-route-501dee3f"
+      }
+    },
+    "/path-2": {
+      "x-zuplo-path": {
+        "pathMode": "open-api"
       },
-      "CreateTodo": {
-        "description": "The request body for creating a new todo. Only a title and userId are required.",
-        "type": "object",
-        "properties": {
-          "title": {
-            "type": "string",
-            "description": "The todo title"
+      "get": {
+        "summary": "New Route",
+        "description": "",
+        "x-zuplo-route": {
+          "corsPolicy": "none",
+          "handler": {
+            "export": "urlForwardHandler",
+            "module": "$import(@zuplo/runtime)",
+            "options": {
+              "baseUrl": "https://echo.zuplo.io"
+            }
           },
-          "completed": {
-            "type": "boolean",
-            "description": "Whether the todo is completed",
-            "default": false
-          },
-          "userId": {
-            "type": "integer",
-            "description": "The user ID who owns the todo"
+          "policies": {
+            "inbound": []
           }
         },
-        "required": [
-          "title",
-          "userId"
-        ]
-      },
-      "UpdateTodo": {
-        "description": "The request body for updating a todo. All fields are optional so you can patch individual properties.",
-        "type": "object",
-        "properties": {
-          "title": {
-            "type": "string",
-            "description": "The todo title"
-          },
-          "completed": {
-            "type": "boolean",
-            "description": "Whether the todo is completed"
-          },
-          "userId": {
-            "type": "integer",
-            "description": "The user ID who owns the todo"
-          }
-        }
+        "operationId": "new-route-b8bdfeb4"
       }
     }
   }
