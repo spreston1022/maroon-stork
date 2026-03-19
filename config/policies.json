@@ -1,0 +1,38 @@
+{
+  "policies": [
+    {
+      "name": "mock-api-inbound",
+      "policyType": "mock-api-inbound",
+      "handler": {
+        "export": "MockApiInboundPolicy",
+        "module": "$import(@zuplo/runtime)",
+        "options": {}
+      }
+    },
+    {
+      "name": "rate-limit-by-sam-header",
+      "policyType": "rate-limit-inbound",
+      "handler": {
+        "export": "RateLimitInboundPolicy",
+        "module": "$import(@zuplo/runtime)",
+        "options": {
+          "rateLimitBy": "function",
+          "requestsAllowed": 3,
+          "timeWindowMinutes": 1,
+          "identifier": {
+            "export": "rateLimitBySamHeader",
+            "module": "$import(./modules/rate-limit)"
+          }
+        }
+      }
+    },
+    {
+      "name": "require-sam-header",
+      "policyType": "custom-code-inbound",
+      "handler": {
+        "export": "default",
+        "module": "$import(./modules/require-sam-header)"
+      }
+    }
+  ]
+}
